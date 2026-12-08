@@ -9,6 +9,10 @@ A single-file marketing site for SKEP (a white-label platform where coaches and 
 - `tools/shot.js`: screenshot helper (puppeteer-core plus local Chrome). Run `node tools/shot.js 1440 900 TAG @#hero:0 @#hero:4000`. Frames are given as px, `N%`, or `@#id:offset`. Env vars: `THEME=light|dark`, `OUT=dir` (default `frames`), `CHROME=path`. It prints page height, scrollWidth and console errors. Check that scrollWidth equals the viewport width.
 - `.reanimate/` (git-ignored): frame-by-frame comparison captures made with the reanimate skill.
 
+## Tools
+
+A Playwright MCP server is configured for this project on the user's machine (`claude mcp add playwright -- npx @playwright/mcp@latest`). Use it to drive and screenshot the page.
+
 ## Rules from the user (follow these)
 
 1. **Every change goes to light AND dark mode**, unless the user names one mode. Product mock-ups inside the page stay light.
@@ -24,6 +28,23 @@ A single-file marketing site for SKEP (a white-label platform where coaches and 
    - Trails → Your brand
 5. Brand: SKEP blue `#3261AF`, ink `#183C66`, amber accent `#EAB032`; fonts Fraunces (display) and DM Sans; Phosphor icons. Say "learners" and "coach"; use ₹ for currency.
 6. Verify every change with screenshots at 1440x900 and 390x844, in both themes, with no console errors and no horizontal overflow.
+
+## Page structure (set by the user on 2026-12-08)
+
+After the hero and list scene, the page uses exactly the sections of the user's SKEP site, `C:\Kumod\index.html`, with its copy and in its order:
+1. marquee
+2. Who it's for (`#who`)
+3. The problem, Rahul's journey (`#journey`, pinned) and the three cost cards
+4. One connected experience (`#connected`, "Ask once")
+5. The platform (`#platform`, pinned carousel)
+6. How it works (`#how`, pinned)
+7. Two kinds of organisation (`#solutions`)
+8. Pricing (`#pricing`)
+9. FAQ (`#faq`)
+10. Contact (`#contact`)
+11. Final CTA, then the footer
+
+They sit inside `<div class="kx">`. All their CSS is prefixed `.kx`, their variables are renamed `--k-*` and mapped to SKEP's light and dark tokens, and their keyframes are prefixed `k-`. Their script is the second `<script>` block and scrolls through `window.skepLenis`. Their emoji became Phosphor icons and their buttons use our `.btn-dark` / `.btn-ghost`. CTAs point to `#contact`. Do not bring back the old Earnings, Statement, Paths, Device or Stories sections.
 
 ## How the hero and list scene works (`#hero`, 1050vh, pinned)
 
@@ -58,6 +79,5 @@ Nuxt with three.js. The card shader uses instanced planes with bend, flutter, dr
 
 ## Not done yet
 
-- The lead form is not wired to a backend.
-- The How-it-works and final sections still use flat CSS cards.
+- The contact form opens a mailto: to support@skep.in. It is not wired to a CRM.
 - The list should get one more frame-by-frame comparison pass against the reference recording (timing of the word switches).
